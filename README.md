@@ -79,7 +79,7 @@ https://cdn.jsdelivr.net/gh/elricli/Proxy-Rules@main/quantumultx/AI.list, tag=AI
 
 需要 mihomo 内核。**关键语义（源码验证）**：mihomo **忽略** classical 规则文件里第三列的策略——`ParseRulePayload(rule, false)` 把第三列按规则参数解析，tunnel 按 `RULE-SET` 行自己的策略选路。所以**一个策略组一个 provider 文件**；下面的粘贴片段由脚本随周更自动生成，组名与顺序永远和生成物同步。
 
-`RULE-SET` 顺序即优先级（first-match-wins）：`广告 REJECT → 服务组（具体在前）→ Proxy → Direct`，与 QX 侧的减法优先级一致。
+`RULE-SET` 顺序即优先级（first-match-wins）：`广告 REJECT → 服务组（具体在前）→ Proxy → Direct`，与 QX 侧的减法优先级一致。随后用 `GEOSITE,cn,DIRECT` 和 `GEOIP,CN,DIRECT` 兜底国内域名和 IP。
 
 ### 方式一：Clash Verge Rev「全局扩展覆写配置」
 

@@ -174,4 +174,6 @@ rules:
   - RULE-SET,Cloudflare,🌐 Cloudflare
   - RULE-SET,Proxy,🚀 节点选择
   - RULE-SET,Direct,DIRECT
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT
   - MATCH,🚀 节点选择
