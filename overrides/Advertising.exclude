@@ -1,0 +1,13 @@
+# Rules to drop from the merged Advertising list — one per line: TYPE,VALUE
+# (a list rule minus its trailing policy tag).
+#
+# api-shoulei-ssl.xunlei.com — 迅雷「手雷」线的混合用途 API 网关，整域 REJECT 会误杀功能接口：
+#   /oracle/subtitle           在线字幕搜索（免鉴权；Emby/Jellyfin 的 MeiamSubtitles 插件等第三方依赖）
+#   /xlppc.searcher.api/jump   迅雷口令 → pan.xunlei.com 分享链接解析
+#   /flowhub/*/slots:batchGet  广告位批量获取（唯一广告端点）
+# 广告面只有 /flowhub 一个 path；path 级拦截的客户端支持：QX/Surge 可用 rewrite+MITM；
+# mihomo（Clash/OpenClash）不支持——rules/parser.go 规则类型表无 URL/PATH 维度，路由只看
+# 连接元数据+嗅探 SNI/Host，不解密，故 rule list / 覆写片段层面只能整域拦/放，此处整域放行。
+# QX 侧若要拦广告 path：[rewrite_local] 加 url reject-200（HTTPS 需 [mitm] hostname）。
+# 排除后该域名由 Direct 的 HOST-SUFFIX,xunlei.com 直连收编。
+HOST-SUFFIX,api-shoulei-ssl.xunlei.com

@@ -5,7 +5,7 @@
 # NOTE: mihomo ignores the embedded policy column — the policy comes from
 # the RULE-SET line in your config (see clash/verge-merge.yaml /
 # clash/openclash-module.ini, generated with it).
-# Rules: 302608 — skipped (no Clash equivalent): none
+# Rules: 302607 — skipped (no Clash equivalent): none
 
 DOMAIN,0.code.cotsta.ru,REJECT
 DOMAIN,00-gov.cn,REJECT
@@ -47512,7 +47512,6 @@ DOMAIN-SUFFIX,api-push.com,REJECT
 DOMAIN-SUFFIX,api-push.meizu.com,REJECT
 DOMAIN-SUFFIX,api-sdk-tracking.beaconbank.jp,REJECT
 DOMAIN-SUFFIX,api-sdk.beaconbank.jp,REJECT
-DOMAIN-SUFFIX,api-shoulei-ssl.xunlei.com,REJECT
 DOMAIN-SUFFIX,api-shrek.net.jumia.com.gh,REJECT
 DOMAIN-SUFFIX,api-stape.bennimoda.com.br,REJECT
 DOMAIN-SUFFIX,api-stape.biancastore.com.br,REJECT

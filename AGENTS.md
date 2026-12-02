@@ -13,7 +13,7 @@ quantumultx/             QX 格式生成物（21 个组）——生成物，不�
 clash/<Group>.list       Clash classical 生成物，一组一文件（21 个）——生成物，不要手改
 clash/verge-merge.yaml   Clash Verge Rev「全局扩展覆写配置」粘贴段——生成物
 clash/openclash-module.ini  OpenClash 覆写模块粘贴段——生成物
-overrides/                维护者补充域名的唯一手工入口
+overrides/                维护者唯一手工入口：<组名>.list 加规则 / <组名>.exclude 减规则
 scripts/sync.py           阶段 1：拉上游 → 合并 override → 去重 → 排序 → 减法 → 生成 quantumultx/（需联网）
 scripts/export_clash.py   阶段 2：quantumultx/*.list → clash/ 组文件 + 两份粘贴片段（离线，不联网）
 .github/workflows/sync.yml 每周日 03:00 UTC 跑两个阶段，有变化才提交
@@ -21,7 +21,7 @@ scripts/export_clash.py   阶段 2：quantumultx/*.list → clash/ 组文件 + �
 
 ## 不变量
 
-1. **生成物不要手改**——要改就改 `overrides/<组名>.list` 或 `scripts/*.py`，然后重跑 `python3 scripts/sync.py && python3 scripts/export_clash.py`。
+1. **生成物不要手改**——加规则改 `overrides/<组名>.list`，减规则改 `overrides/<组名>.exclude`，逻辑改 `scripts/*.py`，然后重跑 `python3 scripts/sync.py && python3 scripts/export_clash.py`。
 2. **失败即中止**：sync.py 任一上游拉取失败 → 整体退出 1，绝不提交缺料的列表。重构时保留此语义。
 3. **优先级 = 减法**：`策略组 > Proxy.list > Direct > 配置 final`。兜底列表生成时删掉一切被更高优先级列表收编的规则（父后缀覆盖 / 关键字包含 / IP 段包含 / 其余类型值相同；细则见 sync.py 的 `Claims`）。目的：上游新增更长后缀也抢不走策略组流量（blackmatrix7 Proxy.list 曾劫持 `chat.openai.com` 的教训）。
 4. **export 清单不变量**：`quantumultx/` 每个组必须登记进 export_clash.py 的 `ORDER` + `POLICY`，缺了/多了导出直接失败。`ORDER` 顺序即粘贴片段里 `RULE-SET` 的优先级（first-match-wins，具体在前，兜底在后）。`SKIP` = 该组完全不导出（组文件 + 粘贴片段里的行一起消失）。两份粘贴片段（`verge-merge.yaml` / `openclash-module.ini`）**永远由脚本生成，不要手写/手改**——改 `POLICY`/`ORDER` 后重跑即同步。
@@ -33,6 +33,7 @@ scripts/export_clash.py   阶段 2：quantumultx/*.list → clash/ 组文件 + �
 ## 常见任务
 
 - **加域名**：`overrides/<组名>.list` 加一行 `HOST-SUFFIX,example.com,组名` → 重跑两个脚本 → 提交（两种格式一起提交）。
+- **减规则**：`overrides/<组名>.exclude` 加一行 `TYPE,VALUE`（规则去掉策略列，如 `HOST-SUFFIX,api-shoulei-ssl.xunlei.com`）→ 重跑两个脚本。排除在兜底减法**之前**生效：被排除的规则同时释放对优先级层级的占用，域名回落到下一优先级列表（例：从 Advertising 排除后由 Direct 的 `HOST-SUFFIX,xunlei.com` 直连收编）。exclude 条目没匹配到任何规则 → sync 直接失败（上游删了/改型了它），需同步清理 exclude 文件。
 - **新策略组**：sync.py `LISTS` 登记上游 → export_clash.py `ORDER`（排位 = 优先级）+ `POLICY` 登记映射 → README 表格加一行 → 重跑。
 - **提交信息**：沿用 conventional 风格前缀（`feat:` / `ci:` / `refactor:` / `sync:`）。
 
