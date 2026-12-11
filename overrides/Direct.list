@@ -15,3 +15,9 @@ IP-ASN,24429,Direct
 
 # Volcengine
 IP-ASN,137718,Direct
+
+# DMIT.io web (store + client area)
+HOST-SUFFIX,dmit.io,Direct
+
+# RackNerd web (store + my.racknerd.com client area)
+HOST-SUFFIX,racknerd.com,Direct

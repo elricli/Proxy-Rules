@@ -1,0 +1,3 @@
+# HOST-SUFFIX,dmit.io lives in upstream Proxy.list; it must go Direct instead
+# (freed by this exclude, then claimed by overrides/Direct.list).
+HOST-SUFFIX,dmit.io

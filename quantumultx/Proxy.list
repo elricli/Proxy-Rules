@@ -3,8 +3,9 @@
 # add missing domains in overrides/ instead (merged first, highest priority);
 # drop unwanted rules in overrides/<Name>.exclude.
 # Sources: LinkedIn (12) + Global (36006)
+# Excluded: 1 rules per overrides/Proxy.exclude.
 # Subtracted: 4707 rules already claimed by higher-priority lists (exact=11, host=67, ip=31, keyword=201, suffix=4397).
-# Rules: 31311
+# Rules: 31310
 
 HOST,1password.drift.click,Proxy
 HOST,3dns-5.adobe.com,Proxy
@@ -8011,7 +8012,6 @@ HOST-SUFFIX,dmc.nico,Proxy
 HOST-SUFFIX,dmcdn.net,Proxy
 HOST-SUFFIX,dmhy.org,Proxy
 HOST-SUFFIX,dmir.ru,Proxy
-HOST-SUFFIX,dmit.io,Proxy
 HOST-SUFFIX,dmit.sh,Proxy
 HOST-SUFFIX,dml-lang.org,Proxy
 HOST-SUFFIX,dml.ac.uk,Proxy

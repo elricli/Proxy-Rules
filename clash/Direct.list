@@ -5,7 +5,7 @@
 # NOTE: mihomo ignores the embedded policy column — the policy comes from
 # the RULE-SET line in your config (see clash/verge-merge.yaml /
 # clash/openclash-module.ini, generated with it).
-# Rules: 122460 — skipped (no Clash equivalent): HOST-WILDCARD=1, USER-AGENT=55
+# Rules: 122462 — skipped (no Clash equivalent): HOST-WILDCARD=1, USER-AGENT=55
 
 DOMAIN,1-fss24-s0.streamhoster.com,DIRECT
 DOMAIN,14033.live.streamtheworld.com,DIRECT
@@ -28773,6 +28773,7 @@ DOMAIN-SUFFIX,dmhlj.com,DIRECT
 DOMAIN-SUFFIX,dmhmusic.com,DIRECT
 DOMAIN-SUFFIX,dmhy.com,DIRECT
 DOMAIN-SUFFIX,dmicrobe.com,DIRECT
+DOMAIN-SUFFIX,dmit.io,DIRECT
 DOMAIN-SUFFIX,dmiug.com,DIRECT
 DOMAIN-SUFFIX,dmjk120.com,DIRECT
 DOMAIN-SUFFIX,dmjnb.com,DIRECT
@@ -75302,6 +75303,7 @@ DOMAIN-SUFFIX,racent.com,DIRECT
 DOMAIN-SUFFIX,racetigertiming.com,DIRECT
 DOMAIN-SUFFIX,rachina.org,DIRECT
 DOMAIN-SUFFIX,racing-china.com,DIRECT
+DOMAIN-SUFFIX,racknerd.com,DIRECT
 DOMAIN-SUFFIX,racktray.com,DIRECT
 DOMAIN-SUFFIX,racpro.net,DIRECT
 DOMAIN-SUFFIX,racsd.com,DIRECT
